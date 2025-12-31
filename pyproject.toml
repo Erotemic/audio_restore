@@ -1,0 +1,83 @@
+[build-system]
+requires = [ "setuptools>=41.0.1",]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audio_restore"
+description = "The audio_restore module"
+requires-python = ">=3.10"
+dynamic = [ "version", "dependencies", "optional-dependencies",]
+classifiers = [ "Development Status :: 1 - Planning", "Intended Audience :: Developers", "Topic :: Software Development :: Libraries :: Python Modules", "Topic :: Utilities", "License :: OSI Approved :: Apache Software License", "Programming Language :: Python :: 3.7", "Programming Language :: Python :: 3.8", "Programming Language :: Python :: 3.9", "Programming Language :: Python :: 3.10", "Programming Language :: Python :: 3.11", "Programming Language :: Python :: 3.12", "Programming Language :: Python :: 3.13", "Programming Language :: Python :: 3.14",]
+keywords = [ "erotemic", "github", "purepy",]
+[[project.authors]]
+name = "Jon Crall"
+email = "erotemic@gmail.com"
+
+[tool.mypy]
+ignore_missing_imports = true
+
+[tool.xcookie]
+tags = [ "github", "erotemic", "purepy",]
+mod_name = "audio_restore"
+repo_name = "audio_restore"
+pkg_name = "audio_restore"
+rel_mod_parent_dpath = "."
+os = [ "linux", "osx", "win",]
+min_python = "3.10"
+version = "0.0.1"
+url = "https://github.com/Erotemic/audio_restore"
+author = "Jon Crall"
+author_email = "erotemic@gmail.com"
+description = "The audio_restore module"
+license = "Apache 2"
+dev_status = "planning"
+remote_host = "github.com"
+remote_group = "Erotemic"
+use_setup_py = false
+
+[tool.setuptools]
+include-package-data = true
+
+[project.license]
+text = "Apache 2"
+
+[project.urls]
+Homepage = "https://github.com/Erotemic/audio_restore"
+
+[tool.pytest.ini_options]
+addopts = "-p no:doctest --xdoctest --xdoctest-style=google --ignore-glob=setup.py --ignore-glob=dev --ignore-glob=docs"
+norecursedirs = ".git ignore build __pycache__ dev _skbuild docs"
+filterwarnings = [ "default", "ignore:.*No cfgstr given in Cacher constructor or call.*:Warning", "ignore:.*Define the __nice__ method for.*:Warning", "ignore:.*private pytest class or function.*:Warning",]
+
+[tool.coverage.run]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [ "pragma: no cover", ".*  # pragma: no cover", ".*  # nocover", "def __repr__", "raise AssertionError", "raise NotImplementedError", "if 0:", "if trace is not None", "verbose = .*", "^ *raise", "^ *pass *$", "if _debug:", "if __name__ == .__main__.:", ".*if six.PY2:",]
+omit = [ "audio_restore/__main__.py", "*/setup.py",]
+
+[tool.setuptools.package-data]
+"*" = [ "requirements/*.txt",]
+
+[tool.setuptools.packages.find]
+where = [ ".",]
+include = [ "audio_restore*",]
+
+[tool.setuptools.dynamic.version]
+attr = "audio_restore.__version__"
+
+[tool.setuptools.dynamic.readme]
+file = [ "README.rst",]
+content-type = "text/x-rst"
+
+[tool.setuptools.dynamic.dependencies]
+file = [ "requirements/runtime.txt",]
+
+[tool.setuptools.dynamic.optional-dependencies.tests]
+file = [ "requirements/tests.txt",]
+
+[tool.setuptools.dynamic.optional-dependencies.optional]
+file = [ "requirements/optional.txt",]
+
+[tool.setuptools.dynamic.optional-dependencies.docs]
+file = [ "requirements/docs.txt",]

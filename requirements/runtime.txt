@@ -1,0 +1,4 @@
+scriptconfig 
+ubelt
+numpy
+soundfile
